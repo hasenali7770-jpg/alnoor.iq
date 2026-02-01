@@ -1,0 +1,18 @@
+{
+  "name": "esraa-alnoor-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,site,admin \"npm -w apps/api run dev\" \"npm -w apps/site run dev\" \"npm -w apps/admin run dev\"",
+    "build": "npm -w apps/api run build && npm -w apps/site run build && npm -w apps/admin run build",
+    "lint": "npm -w apps/site run lint && npm -w apps/admin run lint",
+    "db:push": "npm -w apps/api run db:push",
+    "db:migrate": "npm -w apps/api run db:migrate",
+    "db:studio": "npm -w apps/api run db:studio"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

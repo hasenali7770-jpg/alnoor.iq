@@ -1,0 +1,39 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: esraa
+      POSTGRES_PASSWORD: esraa_pass
+      POSTGRES_DB: esraa_alnoor
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  api:
+    build: ./apps/api
+    env_file: ./apps/api/.env
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+
+  site:
+    build: ./apps/site
+    env_file: ./apps/site/.env
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+  admin:
+    build: ./apps/admin
+    env_file: ./apps/admin/.env
+    depends_on:
+      - api
+    ports:
+      - "3001:3001"
+
+volumes:
+  db_data:
